@@ -203,6 +203,13 @@ const LOCAL={
 const FORM=c=>`https://www.ohiosos.gov/assets/${c}.pdf`;
 const SOS_FORMS='https://www.ohiosos.gov/elections/elections-administration/forms-and-petitions';
 const CRG='https://www.ohiosos.gov/assets/candidate-requirement-guide-2026.pdf';
+// Ohio's Candidate Requirement Guide only covers the offices on that year's ballot, so point each office at the latest guide from the same election cycle.
+const CRGS={odd:{u:'https://www.ohiosos.gov/assets/candidate-requirement-guide-2025.pdf',t:'Candidate Requirement Guide, 2025 edition (covers city, village, township, school board and municipal court races; the 2027 edition isn\u2019t out yet)'},
+ pres:{u:'https://www.ohiosos.gov/assets/candidate-requirement-guide-2024.pdf',t:'Candidate Requirement Guide, 2024 edition (the latest one that covers offices elected in presidential years; its dates are from 2024)'},
+ gov:{u:CRG,t:'Candidate Requirement Guide (Ohio Secretary of State)'}};
+const elecYear=x=>+String(x[4]||'').slice(0,4);
+const crgFor=x=>{const y=elecYear(x);return !y?CRGS.gov:y%2?CRGS.odd:y%4===0?CRGS.pres:CRGS.gov};
+const crgLink=x=>({t:crgFor(x).t,u:crgFor(x).u});
 const ETHICS='https://www.ethics.ohio.gov';
 const F_ALL=[{t:'Designation of Treasurer (Form 30-D), required before you raise or spend any money, even your own',u:SOS_FORMS}];
 const FORMS={
@@ -241,7 +248,7 @@ function formsFor(x,g){const k=x[0].split(':')[0];let f;
  if(g===GUIDES.ussen||g===GUIDES.usrep)return [{t:'Declaration of candidacy and petition for this office',u:SOS_FORMS},FEC,{t:'Candidate Requirement Guide (Ohio Secretary of State)',u:CRG}];
  if(g===GUIDES.pct)f=FORMS.pct;else if(g===GUIDES.scc)f=FORMS.scc;else if(k==='TWP')f=FORMS.trustee;else if(k==='SD')f=FORMS.school;else if(k==='ESC')f=FORMS.esc;
  else if(k==='VILL')f=FORMS.village;else if((k==='CITY'||k==='WARD')&&/judge/i.test(x[2]))f=FORMS.other;else if(k==='CITY'||k==='WARD')f=FORMS.city;else f=FORMS.other;
- return f.concat(F_ALL,[{t:'Candidate Requirement Guide (Ohio Secretary of State)',u:CRG}])}
+ return f.concat(F_ALL,[crgLink(x)])}
 
 const G90='Petitions are due at the Board of Elections by 4 p.m., 90 days before the November election (early August).';
 const GUIDES={
@@ -580,7 +587,7 @@ function cfWhere(x,g){const k=gkey(g);
  if(['governor','ag','aos','sos','tos','justice','chief','stsen','strep','sboe'].includes(k))return 'with the Ohio Secretary of State';
  return 'with '+fileWhere(x,g).replace(/, (the most|since).*$/,'').replace(/ \(confirm.*\)$/,'')}
 function stepsFor(x,g){const k=gkey(g),L=[];const S=(t,u,l)=>L.push({t,u,l});const n=x[2];
- if(!['vp','president'].includes(k))S('Read the Candidate Requirement Guide section for this office.',U.crg,'Guide');
+ if(!['vp','president'].includes(k)){const c=crgFor(x);S(c===CRGS.odd?'Read the Candidate Requirement Guide section for this office. Use the 2025 edition until the Secretary of State posts the 2027 one.':c===CRGS.pres?'Read the Candidate Requirement Guide section for this office. The 2024 edition is the latest that covers it; go by the 2028 dates on this page.':'Read the Candidate Requirement Guide section for this office.',c.u,'Guide')}
  if(k==='vp'){S('Nothing to file. The presidential nominee chooses a running mate.');return L}
  const federal=['president','ussen','usrep'].includes(k);
  if(k==='president'){S('Register with the Federal Election Commission once you raise or spend $5,000.',U.fec,'FEC');S('Qualify for the ballot state by state. In Ohio, that runs through the Secretary of State.');return L}
