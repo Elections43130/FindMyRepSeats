@@ -715,8 +715,10 @@ drawOpenSeats();
 
 // Auto-resize when embedded: tell the host page how tall we are
 if(window.parent!==window){
-  // Inside an embed: never show our own scrollbar (it changes our width, which changes our height, which loops).
-  document.documentElement.style.overflowY='hidden';
+  // Inside an embed: once we know the host page is resizing the frame to fit us, hide our own scrollbar
+  // (it changes our width, which changes our height, which loops). If the host never resizes us, keep scrolling.
+  const checkHost=()=>{if(last&&innerHeight>=last-8)document.documentElement.style.overflowY='hidden'};
+  setTimeout(checkHost,1200);setTimeout(checkHost,4000);
   let last=0,prev=0,hold=0,t=0;
   const send=()=>{clearTimeout(t);t=setTimeout(()=>{
     let h=Math.ceil(document.body.getBoundingClientRect().height)+4;const now=Date.now();
