@@ -607,7 +607,7 @@ function stepsFor(x,g){const k=gkey(g),L=[];const S=(t,u,l)=>L.push({t,u,l});con
 function guideHTML(x){const [key,lvl,name,seats,ne,when,held,ballot,pay,di,note]=x;const g=guideFor(x);
   return `<details><summary>What the job involves</summary><div class="guide">
    <p>${esc(DATA.descs[di])}</p>
-   <h4>How big a race: ${TIER[tierFor(x,g)].toLowerCase()}</h4><p>${esc(votersLine(x))} ${esc(TIERTXT[tierFor(x,g)])}</p>
+   <h4>Size of the race: ${TIER[tierFor(x,g)].toLowerCase()}</h4><p>${esc(votersLine(x))} ${esc(TIERTXT[tierFor(x,g)])}</p>
    ${g.do.length>1?`<h4>What you'd do</h4><ul>${g.do.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
    <h4>Time commitment</h4><p>${esc(g.time)}</p>
    <h4>Who can run</h4><p>${esc(whoFor(key,g,name))}</p>
