@@ -714,7 +714,16 @@ drawOpenSeats();
 {const qp=new URLSearchParams(location.search).get('precinct');if(qp){const k=cmp(qp);const r=PL.find(r=>r.key===k);if(r)pickPct(r)}}
 
 // Auto-resize when embedded: tell the host page how tall we are
-if(window.parent!==window){const send=()=>parent.postMessage({type:'rfs-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*');
+if(window.parent!==window){
+  // Inside an embed: never show our own scrollbar (it changes our width, which changes our height, which loops).
+  document.documentElement.style.overflowY='hidden';
+  let last=0,prev=0,hold=0,t=0;
+  const send=()=>{clearTimeout(t);t=setTimeout(()=>{
+    let h=Math.ceil(document.body.getBoundingClientRect().height)+4;const now=Date.now();
+    if(Math.abs(h-last)<=4)return;                 // ignore 1-4px wobble
+    if(h<last&&now<hold)return;                    // just caught a flip-flop: stay at the taller size for a bit
+    if(Math.abs(h-prev)<=4&&prev){h=Math.max(h,last);hold=now+3000} // bouncing between two sizes
+    prev=last;last=h;parent.postMessage({type:'rfs-height',height:h},'*')},60)};
   new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);send()}
 </script>
 </body>
