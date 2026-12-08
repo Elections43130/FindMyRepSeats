@@ -16,7 +16,9 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--paper);line-height:1.5;font-size:16px}
 main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+.col{container-type:inline-size}
 h1{font-family:"Merriweather",Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,6vw,2.75rem);line-height:1.12;font-weight:900;letter-spacing:0;margin:0 0 12px}
+@supports (font-size:1cqi){h1{font-size:min(2.75rem,5.8cqi);white-space:nowrap}}
 .lede{color:var(--slate);margin:0 0 28px;max-width:58ch}
 label.big{display:block;font-weight:600;margin-bottom:8px}
 .searchrow{display:flex;gap:8px}
