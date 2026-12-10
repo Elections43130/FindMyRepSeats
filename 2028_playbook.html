@@ -1,52 +1,67 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2028 Precinct Playbook</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Merriweather:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d2433;--ink2:#4a5263;--muted:#7a8191;--line:#e3e6ec;--chip:#f1f3f6;--blue:#2166ac;--red:#b2182b}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding:20px 16px}
-h1{font-family:Merriweather,Georgia,serif;font-size:clamp(26px,4.2vw,38px);font-weight:900;line-height:1.15;margin:0 0 8px}.sub{color:var(--ink2);margin:0 0 16px;font-size:15px}
-.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px}
-select,input[type=search]{border:1px solid var(--line);background:#fff;font:600 15px Inter,system-ui,sans-serif;color:var(--ink);padding:9px 12px;border-radius:10px;min-height:40px}
+:root{--ink:#002855;--ink2:#334155;--muted:#64748b;--line:#d8dee9;--chip:#f8fafc;--blue:#002855;--red:#BA0C2F;--tint:#f4f7fa}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1e293b;font-family:'Open Sans',Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
+h1{font-family:'Open Sans',Arial,sans-serif;color:var(--ink);font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.15;margin:0 0 10px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:15px;max-width:85ch}
+.hwlink{margin:0 0 16px;font-size:15px}
+.hwlink a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;padding:12px;background:var(--chip);border:1px solid var(--line);border-radius:3px}
+select,input[type=search]{border:1px solid #94a3b8;background:#fff;font:600 14px 'Open Sans',Arial,sans-serif;color:var(--ink);padding:8px 12px;border-radius:3px;min-height:38px}
 input[type=search]{font-weight:400;width:200px}
 .slider{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2)}
-.slider input{width:200px;accent-color:var(--blue)}.slider b{color:var(--ink);font-variant-numeric:tabular-nums;min-width:44px;display:inline-block}
-.presets button{border:1px solid var(--line);background:#fff;font:500 13px Inter,system-ui,sans-serif;color:var(--ink2);padding:6px 10px;border-radius:999px;cursor:pointer;min-height:32px}
-.presets button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--chip)}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.slider input{width:180px;accent-color:var(--ink)}
+.slider b{color:var(--ink);font-variant-numeric:tabular-nums;min-width:44px;display:inline-block}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button,.mchips button{border:1px solid #94a3b8;background:#fff;font:600 13px 'Open Sans',Arial,sans-serif;color:var(--ink);padding:6px 12px;border-radius:3px;cursor:pointer;min-height:34px}
+.presets button[aria-pressed=true],.mchips button[aria-pressed=true]{border-color:var(--ink);color:#fff;background:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:16px;border:1px solid var(--line);border-radius:3px;background:#fff}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
-.card{background:var(--chip);border-radius:12px;padding:12px 14px}.card.hi{background:var(--blue);color:#fff}
-.card .k{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-.card .v{font-size:26px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}.card .d{font-size:12.5px;margin-top:2px;opacity:.85}
-.grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.card{background:#fff;padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card:last-child{border-right:0}
+.card.hi{background:var(--tint);color:var(--ink);border-top:3px solid var(--ink)}
+.card .k{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.card.hi .k{color:var(--ink)}
+.card .v{font-size:25px;font-weight:800;margin-top:4px;color:var(--ink);font-variant-numeric:tabular-nums}
+.card .d{font-size:12.5px;margin-top:2px;color:var(--ink2)}
+.issue{background:var(--chip);border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:4px solid var(--red);border-radius:0;padding:12px 14px;margin:0 0 16px;font-size:14.5px;line-height:1.5}
+.issue b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);gap:20px;align-items:start}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 svg{width:100%;height:auto;display:block}
 .pc{vector-effect:non-scaling-stroke;stroke:#fff;stroke-width:.8;cursor:pointer;transition:fill .35s}
 .pc.out{fill:#eef0f3!important;cursor:default}.pc.sel{stroke:var(--ink);stroke-width:2.2}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--ink2);margin-top:8px}
-.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:4px}
-.tw{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:2px;vertical-align:-2px;margin-right:4px}
+.tw{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:3px}
 table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
-th{position:sticky;top:0;background:#fff;text-align:right;font-size:11.5px;color:var(--muted);font-weight:600;padding:9px 6px;border-bottom:2px solid var(--line);cursor:pointer;white-space:normal;vertical-align:bottom;line-height:1.25;user-select:none}
-th:first-child,td:first-child{text-align:left}th[aria-sort]{color:var(--ink)}
-td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-tr{cursor:pointer}tr:hover td{background:#f7f9fb}tr.sel td{background:#eaf2fa}
+th{position:sticky;top:0;background:var(--chip);text-align:right;font-size:11.5px;color:var(--ink);font-weight:700;padding:10px 8px;border-bottom:2px solid var(--ink);cursor:pointer;white-space:normal;vertical-align:bottom;line-height:1.25;user-select:none}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+tr{cursor:pointer}tr:hover td{background:#f8fafc}tr.sel td{background:var(--tint)}
 td .nm{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
 @media(max-width:640px){.hm{display:none}}
-.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600}
-.t-hold{background:#d6e8f5;color:#174a7c}.t-lean{background:#e8f2fa;color:#2166ac}.t-flip{background:#fde6d9;color:#9a3412}.t-reach{background:#f6dcdc;color:#8a1c24}.t-long{background:#eee;color:#555}
-.issue{background:#f3eefb;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.5}.issue b{font-variant-numeric:tabular-nums}
-.mchips{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.mchips button{border:1px solid var(--line);background:#fff;font:500 13px Inter,system-ui,sans-serif;color:var(--ink2);padding:6px 10px;border-radius:999px;cursor:pointer;min-height:32px}.mchips button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--chip)}
-.fn{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:12px}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:6px 9px;border-radius:7px;opacity:0;z-index:5;white-space:nowrap}
+.tag{display:inline-block;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.t-hold{background:#e2e8f0;color:#002855}.t-lean{background:#f1f5f9;color:#334155}.t-flip{background:#fee2e2;color:#991b1b}.t-reach{background:#fef3c7;color:#92400e}.t-long{background:#f1f5f9;color:#64748b}
+.mchips{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.fn{font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:6px 9px;border-radius:3px;opacity:0;z-index:5;white-space:nowrap}
 @media(hover:none){.tip{display:none}}
-.gl28{border:1px solid #e3e6ec;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}.gl28 summary{cursor:pointer;font-weight:600}.gl28 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:10px 0 2px}.gl28 dt{font-weight:600}.gl28 dd{margin:0;color:#4a5263}@media(max-width:600px){.gl28 dl{grid-template-columns:1fr}.gl28 dd{margin-bottom:6px}}
+.gl28{border:1px solid var(--line);border-radius:3px;padding:10px 14px;margin:0 0 14px;font-size:14px;background:#fff}
+.gl28 summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.gl28 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:10px 0 2px}
+.gl28 dt{font-weight:700;color:var(--ink)}.gl28 dd{margin:0;color:var(--ink2)}
+@media(max-width:600px){.gl28 dl{grid-template-columns:1fr}.gl28 dd{margin-bottom:6px}}
 </style></head><body><div class="wrap">
 <h1>2028 Neighborhood Playbook</h1>
 <p class="sub">You've decided to run. Now what? The less flashy races don't come with a campaign team. It's you, maybe a friend, going door to door and hoping what you're doing is the right thing to win. This is that guide: your guide to the numbers in each race, and your guide to getting to the finish line.</p>
 <p class="sub">2028 is a presidential year. More people vote, so the gap is bigger and getting voters out takes more work. Each race is what you make it, but 2028 requires you to get out of your bubble to win. This page gives an honest take on which races are winnable this cycle and which need someone to pull them closer for next time. A precinct is a small voting neighborhood, and Fairfield County has 111 of them. This page estimates how each one could vote in 2028. <b>How to use it:</b> 1. Pick a race. 2. Pick how much of our 2026 gains we keep. 3. Start at the top of the list. The top rows are the closest races, so they are the best places to work first. Lower down are places we are winning by a little, which we need to protect.</p>
-<p class="hwlink" style="margin:0 0 16px;font-size:15px"><a href="how_to_win.html" style="color:#2166ac;font-weight:600">How to Win: a game plan for every 2027 and 2028 race &rarr;</a></p>
+<p class="hwlink"><a href="how_to_win.html">How to Win: a game plan for every 2027 and 2028 race &rarr;</a></p>
 <details class="gl28"><summary>What the words in the table mean</summary><dl>
 <dt>2024, 2026</dt><dd>How the Democrat actually did in this precinct, out of every 100 votes.</dd>
 <dt>2028 guess</dt><dd>How many out of every 100 voters we expect to already be with the Democrat in 2028, based on the slider.</dd>
